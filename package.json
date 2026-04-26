@@ -1,0 +1,65 @@
+{
+  "name": "vscode-ext-utils",
+  "displayName": "VSCode Utils",
+  "description": "Personal utility tools for VSCode",
+  "version": "0.0.1",
+  "publisher": "shane",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscodeUtils",
+          "title": "Utils",
+          "icon": "$(tools)"
+        }
+      ]
+    },
+    "views": {
+      "vscodeUtils": [
+        {
+          "id": "vscodeUtils.ports",
+          "name": "Ports",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vscodeUtils.refreshPorts",
+        "title": "Utils: Refresh Ports",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscodeUtils.openConfig",
+        "title": "Utils: Open .vscode-utils.json"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vscodeUtils.refreshPorts",
+          "when": "view == vscodeUtils.ports",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
